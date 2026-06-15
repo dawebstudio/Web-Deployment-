@@ -1,0 +1,734 @@
+cat > /mnt/user-data/outputs/luxury-salon.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anand Family Salon | Luxury Hair Salon | New Delhi</title>
+<meta name="description" content="Anand Family Salon – World-class luxury hair salon offering bridal packages, hair coloring, keratin treatment, and premium styling. Book your appointment today.">
+<meta name="keywords" content="luxury salon, hair salon, bridal makeup, keratin treatment, hair coloring, best salon Delhi, premium salon">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Anand Family Salon | Luxury Hair Salon">
+<meta property="og:description" content="Experience the pinnacle of luxury hair and beauty in New Delhi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anand Family Salon | Luxury Hair Salon">
+<meta name="twitter:description" content="Experience the pinnacle of luxury hair and beauty.">
+<link rel="canonical" href="https://www.anandfamilysalon.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Anand Family Salon","description":"World-class luxury hair salon in New Delhi","url":"https://www.anandfamilysalon.com","telephone":"+91-XXXXXXXXXX","priceRange":"₹₹₹","address":{"@type":"PostalAddress","streetAddress":"TODO: Your Address","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110001","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"500"}}
+</script>
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root{
+  --black:#000000;
+  --black2:#0a0a0a;
+  --black3:#111111;
+  --black4:#1a1a1a;
+  --gold:#c9a84c;
+  --gold2:#e2c97e;
+  --gold3:#f5e6b8;
+  --gold-dark:#8b6914;
+  --gold-glow:rgba(201,168,76,0.35);
+  --cream:#f0e6c8;
+  --text-muted:rgba(240,230,200,0.55);
+  --font-hero:'Cinzel Decorative',serif;
+  --font-display:'Playfair Display',serif;
+  --font-body:'Cormorant Garamond',serif;
+  --font-ui:'Inter',sans-serif;
+  --transition:600ms cubic-bezier(0.77,0,0.175,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;overflow:hidden}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:var(--font-body);
+  overflow:hidden;
+  height:100vh;
+  width:100vw;
+  cursor:none;
+}
+a{text-decoration:none;color:inherit;cursor:none}
+button{cursor:none;font-family:var(--font-ui)}
+img{max-width:100%;display:block}
+::selection{background:var(--gold);color:var(--black)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════ */
+#cursor-dot{
+  position:fixed;width:8px;height:8px;
+  background:var(--gold2);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width 0.2s,height 0.2s,background 0.2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid var(--gold);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width 0.3s,height 0.3s,border-color 0.3s;
+}
+body.cursor-hover #cursor-dot{width:14px;height:14px}
+body.cursor-hover #cursor-ring{width:54px;height:54px;border-color:var(--gold2)}
+
+/* ═══════════════════════════════════════════
+   PARTICLES CANVAS
+═══════════════════════════════════════════ */
+#particles-canvas{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;opacity:0.6;
+}
+
+/* ═══════════════════════════════════════════
+   GOLD CURTAIN TRANSITION
+═══════════════════════════════════════════ */
+#curtain{
+  position:fixed;inset:0;z-index:9000;
+  background:linear-gradient(135deg,var(--black) 0%,#1a1200 50%,var(--black) 100%);
+  transform:translateY(-100%);
+  pointer-events:none;
+}
+#curtain::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent,var(--gold-glow),transparent);
+  animation:curtainShimmer 0.6s ease-in-out;
+}
+@keyframes curtainShimmer{
+  0%{opacity:0}50%{opacity:1}100%{opacity:0}
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.4rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(201,168,76,0.08);
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(20px);
+  opacity:0;
+}
+.nav-logo-wrap{display:flex;flex-direction:column;gap:2px}
+.nav-logo-text{
+  font-family:var(--font-hero);
+  font-size:clamp(0.9rem,1.5vw,1.15rem);
+  font-weight:700;
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold2),var(--gold-dark));
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 3s linear infinite;
+  letter-spacing:0.05em;
+}
+.nav-logo-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:var(--font-ui);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);
+  transition:color 0.3s;position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:right;
+  transition:transform 0.35s ease;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold2)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-book-btn{
+  font-family:var(--font-ui);font-size:0.72rem;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.65rem 1.6rem;border:1px solid var(--gold);
+  background:transparent;color:var(--gold2);
+  transition:all 0.35s ease;position:relative;overflow:hidden;
+}
+.nav-book-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease;z-index:-1;
+}
+.nav-book-btn:hover{color:var(--black)}
+.nav-book-btn:hover::before{transform:scaleX(1)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold);transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ═══════════════════════════════════════════
+   MOBILE OVERLAY MENU
+═══════════════════════════════════════════ */
+#mobile-overlay{
+  position:fixed;inset:0;z-index:800;
+  background:var(--black);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2.5rem;
+  transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.77,0,0.175,1);
+}
+#mobile-overlay.open{transform:translateX(0)}
+#mobile-overlay a{
+  font-family:var(--font-hero);font-size:clamp(1.4rem,5vw,2rem);
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold2),var(--gold-dark));
+  background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimmer 3s linear infinite;
+  letter-spacing:0.1em;transform:translateX(40px);opacity:0;
+  transition:transform 0.5s ease,opacity 0.5s ease;
+}
+#mobile-overlay.open a{transform:translateX(0);opacity:1}
+#mobile-overlay.open a:nth-child(1){transition-delay:0.1s}
+#mobile-overlay.open a:nth-child(2){transition-delay:0.15s}
+#mobile-overlay.open a:nth-child(3){transition-delay:0.2s}
+#mobile-overlay.open a:nth-child(4){transition-delay:0.25s}
+#mobile-overlay.open a:nth-child(5){transition-delay:0.3s}
+#mobile-overlay.open a:nth-child(6){transition-delay:0.35s}
+#mobile-overlay.open a:nth-child(7){transition-delay:0.4s}
+#mobile-overlay.open a:nth-child(8){transition-delay:0.45s}
+
+/* ═══════════════════════════════════════════
+   SECTIONS — SLIDE SYSTEM
+═══════════════════════════════════════════ */
+.page-section{
+  position:fixed;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  padding-top:80px;
+  opacity:0;pointer-events:none;
+  transform:translateY(20px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+  z-index:1;
+}
+.page-section.active{
+  opacity:1;pointer-events:all;transform:translateY(0);z-index:2;
+}
+.page-section::-webkit-scrollbar{width:3px}
+.page-section::-webkit-scrollbar-thumb{background:var(--gold-dark)}
+
+/* ═══════════════════════════════════════════
+   HOME / HERO
+═══════════════════════════════════════════ */
+#section-home{
+  display:flex;align-items:center;justify-content:center;
+  padding:0;overflow:hidden;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:0;
+  width:100%;height:100vh;
+  padding:0 6%;
+}
+.hero-left{z-index:5;padding-right:4%}
+.hero-eyebrow{
+  font-family:var(--font-ui);font-size:0.68rem;font-weight:500;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;opacity:0;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero-h1{
+  font-family:var(--font-hero);
+  font-size:clamp(1.8rem,3.5vw,3.2rem);
+  line-height:1.15;
+  margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--gold-dark) 0%,var(--gold2) 40%,var(--gold3) 60%,var(--gold2) 80%,var(--gold-dark) 100%);
+  background-size:300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s linear infinite;opacity:0;
+}
+.hero-tagline{
+  font-family:var(--font-body);font-style:italic;
+  font-size:clamp(1rem,1.8vw,1.35rem);
+  color:var(--text-muted);margin-bottom:2rem;
+  line-height:1.6;opacity:0;
+}
+.hero-divider{
+  width:80px;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin-bottom:2rem;opacity:0;
+}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0}
+.btn-gold{
+  font-family:var(--font-ui);font-size:0.75rem;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:1rem 2.2rem;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold2));
+  background-size:200%;color:var(--black);
+  border:none;position:relative;overflow:hidden;
+  transition:background-position 0.4s,transform 0.3s,box-shadow 0.3s;
+}
+.btn-gold:hover{
+  background-position:right center;
+  transform:translateY(-3px);
+  box-shadow:0 12px 35px var(--gold-glow);
+}
+.btn-outline-gold{
+  font-family:var(--font-ui);font-size:0.75rem;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:1rem 2.2rem;background:transparent;
+  border:1px solid rgba(201,168,76,0.5);color:var(--gold2);
+  transition:all 0.35s ease;
+}
+.btn-outline-gold:hover{
+  background:rgba(201,168,76,0.08);border-color:var(--gold2);
+  transform:translateY(-3px);box-shadow:0 8px 25px var(--gold-glow);
+}
+.hero-right{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;height:100%;opacity:0;
+}
+#hero-canvas{
+  width:min(500px,100%);height:min(500px,100%);
+  filter:drop-shadow(0 0 40px rgba(201,168,76,0.25));
+}
+.hero-canvas-glow{
+  position:absolute;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(201,168,76,0.12),transparent 70%);
+  border-radius:50%;pointer-events:none;animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.15);opacity:0.4}}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  opacity:0;animation:float 2.5s ease-in-out infinite;
+}
+.hero-scroll span{
+  font-family:var(--font-ui);font-size:0.6rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--text-muted);
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent)}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════ */
+#section-about{background:var(--black)}
+.about-inner{
+  min-height:calc(100vh - 80px);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:6rem;
+  padding:4rem 6%;
+}
+.about-visual{
+  position:relative;height:500px;
+  display:flex;align-items:center;justify-content:center;
+}
+.about-art{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--black4),var(--black3));
+  border:1px solid rgba(201,168,76,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8rem;
+  position:relative;overflow:hidden;
+}
+.about-art::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,0.05),transparent,rgba(201,168,76,0.08));
+}
+.about-accent{
+  position:absolute;bottom:-1px;right:-1px;
+  width:80px;height:80px;
+  border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);
+}
+.about-accent2{
+  position:absolute;top:-1px;left:-1px;
+  width:80px;height:80px;
+  border-top:2px solid var(--gold);border-left:2px solid var(--gold);
+}
+.about-text .section-eyebrow{display:block;margin-bottom:1rem}
+.about-text p{
+  font-size:1.1rem;color:var(--text-muted);line-height:1.8;margin-bottom:1rem;
+}
+.stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;
+}
+.stat-box{
+  border:1px solid rgba(201,168,76,0.15);padding:1.5rem;
+  background:var(--black3);text-align:center;
+  transition:border-color 0.3s,transform 0.3s;
+}
+.stat-box:hover{border-color:var(--gold);transform:translateY(-4px)}
+.stat-num{
+  font-family:var(--font-display);font-size:2.2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+}
+.stat-label{
+  font-family:var(--font-ui);font-size:0.7rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--text-muted);margin-top:0.4rem;display:block;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES SECTION
+═══════════════════════════════════════════ */
+#section-services{background:var(--black2)}
+.services-inner{
+  min-height:calc(100vh - 80px);
+  padding:4rem 6%;
+}
+.services-bento{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:1.2rem;
+  margin-top:3rem;
+}
+.service-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(201,168,76,0.12);
+  backdrop-filter:blur(10px);
+  padding:2rem;
+  transition:all 0.4s ease;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,0.05),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.service-card:hover{
+  border-color:var(--gold);
+  transform:perspective(800px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
+  box-shadow:0 20px 60px rgba(201,168,76,0.18);
+}
+.service-card:hover::before{opacity:1}
+.service-card.featured{
+  grid-column:span 2;
+  background:linear-gradient(135deg,rgba(201,168,76,0.06),rgba(201,168,76,0.02));
+}
+.svc-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+.svc-title{
+  font-family:var(--font-display);font-size:1.2rem;font-weight:600;
+  color:var(--gold2);margin-bottom:0.6rem;
+}
+.svc-desc{
+  font-family:var(--font-body);font-size:0.95rem;color:var(--text-muted);
+  line-height:1.7;margin-bottom:1rem;
+}
+.svc-price{
+  font-family:var(--font-ui);font-size:0.8rem;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:1rem;display:block;
+}
+.svc-btn{
+  font-family:var(--font-ui);font-size:0.68rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.3);
+  padding-bottom:2px;transition:all 0.3s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.svc-btn:hover{color:var(--gold2);border-color:var(--gold2)}
+
+/* ═══════════════════════════════════════════
+   GALLERY SECTION
+═══════════════════════════════════════════ */
+#section-gallery{background:var(--black)}
+.gallery-inner{padding:4rem 6%;min-height:calc(100vh - 80px)}
+.gallery-filters{
+  display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0;
+}
+.filter-btn{
+  font-family:var(--font-ui);font-size:0.7rem;font-weight:500;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.5rem 1.4rem;background:transparent;
+  border:1px solid rgba(201,168,76,0.2);color:var(--text-muted);
+  transition:all 0.3s;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:rgba(201,168,76,0.1);border-color:var(--gold);color:var(--gold2);
+}
+.gallery-masonry{
+  columns:3;gap:1rem;margin-top:1.5rem;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:1rem;position:relative;
+  overflow:hidden;cursor:none;
+}
+.gallery-item:hover .g-overlay{opacity:1}
+.gallery-item:hover .g-img{transform:scale(1.06)}
+.g-img{
+  width:100%;display:block;transition:transform 0.5s ease;
+  border:1px solid rgba(201,168,76,0.08);
+}
+.g-img-placeholder{
+  width:100%;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;border:1px solid rgba(201,168,76,0.08);
+  background:var(--black3);transition:transform 0.5s ease;
+}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.85),rgba(0,0,0,0.2));
+  display:flex;align-items:flex-end;padding:1.2rem;
+  opacity:0;transition:opacity 0.4s;
+}
+.g-label{
+  font-family:var(--font-display);font-size:0.95rem;color:var(--gold2);font-weight:600;
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;inset:0;z-index:5000;
+  background:rgba(0,0,0,0.95);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+#lightbox.open{opacity:1;pointer-events:all}
+.lightbox-content{
+  max-width:80vw;max-height:80vh;
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;
+}
+.lb-close{
+  position:absolute;top:2rem;right:2rem;
+  font-size:2rem;color:var(--gold);background:none;border:none;
+  font-family:var(--font-ui);transition:transform 0.3s;
+}
+.lb-close:hover{transform:rotate(90deg)}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  font-size:2rem;color:var(--gold);background:none;border:none;
+  padding:1rem;transition:color 0.3s;
+}
+.lb-nav:hover{color:var(--gold2)}
+.lb-prev{left:2rem}
+.lb-next{right:2rem}
+
+/* ═══════════════════════════════════════════
+   TEAM SECTION
+═══════════════════════════════════════════ */
+#section-team{background:var(--black2)}
+.team-inner{padding:4rem 6%;min-height:calc(100vh - 80px)}
+.team-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.team-card{
+  border:1px solid rgba(201,168,76,0.1);
+  background:var(--black3);overflow:hidden;
+  transition:all 0.4s ease;position:relative;
+}
+.team-card:hover{border-color:var(--gold);transform:translateY(-8px)}
+.team-card:hover.team-card:hover{
+  box-shadow:0 20px 60px rgba(201,168,76,0.2);
+}
+.team-img{
+  height:260px;
+  background:var(--black4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3rem;
+}
+.team-info{
+  padding:1.2rem;
+  text-align:center;
+}
+.team-name{
+  font-family:var(--font-display);
+  font-size:1.1rem;
+  color:var(--gold2);
+}
+.team-role{
+  font-size:0.75rem;
+  color:var(--text-muted);
+  letter-spacing:0.1em;
+}
+
+/* CONTACT SECTION */
+#section-contact{
+  background:var(--black);
+}
+.contact-inner{
+  padding:4rem 6%;
+  min-height:calc(100vh - 80px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+}
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.contact-form input,
+.contact-form textarea{
+  padding:0.9rem;
+  background:var(--black3);
+  border:1px solid rgba(201,168,76,0.2);
+  color:var(--cream);
+  font-family:var(--font-ui);
+}
+.contact-form button{
+  margin-top:1rem;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:2rem;
+  font-size:0.8rem;
+  color:var(--text-muted);
+  border-top:1px solid rgba(201,168,76,0.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner,
+  .about-inner,
+  .contact-inner{
+    grid-template-columns:1fr;
+  }
+  .team-grid{
+    grid-template-columns:1fr 1fr;
+  }
+  .services-bento{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo-wrap">
+    <div class="nav-logo-text">ANAND SALON</div>
+    <div class="nav-logo-line"></div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home')">Home</a></li>
+    <li><a href="#" onclick="showSection('about')">About</a></li>
+    <li><a href="#" onclick="showSection('services')">Services</a></li>
+    <li><a href="#" onclick="showSection('gallery')">Gallery</a></li>
+    <li><a href="#" onclick="showSection('team')">Team</a></li>
+    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+  </ul>
+
+  <button class="nav-book-btn">Book Now</button>
+</nav>
+
+<!-- HOME -->
+<section id="section-home" class="page-section active">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1 class="hero-h1">Luxury Redefined</h1>
+      <p class="hero-tagline">Premium Hair • Bridal • Styling</p>
+      <div class="hero-btns">
+        <button class="btn-gold">Book Appointment</button>
+        <button class="btn-outline-gold">Explore</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="section-about" class="page-section">
+  <div class="about-inner">
+    <div>
+      <h2>About Us</h2>
+      <p>Luxury salon experience with expert stylists and world-class products.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="section-services" class="page-section">
+  <div class="services-inner">
+    <h2>Services</h2>
+    <div class="services-bento">
+      <div class="service-card">
+        <div class="svc-title">Hair Styling</div>
+        <div class="svc-price">₹999+</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-title">Hair Coloring</div>
+        <div class="svc-price">₹1999+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="section-gallery" class="page-section">
+  <div class="gallery-inner">
+    <h2>Gallery</h2>
+    <div class="gallery-masonry">
+      <div class="gallery-item">
+        <div class="g-img-placeholder">💇</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="section-team" class="page-section">
+  <div class="team-inner">
+    <h2>Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img">👨‍🦱</div>
+        <div class="team-info">
+          <div class="team-name">Rahul</div>
+          <div class="team-role">Hair Expert</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="section-contact" class="page-section">
+  <div class="contact-inner">
+    <div>
+      <h2>Contact Us</h2>
+      <p>Book your luxury experience now.</p>
+    </div>
+    <form class="contact-form">
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <textarea rows="4" placeholder="Message"></textarea>
+      <button class="btn-gold">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 Anand Family Salon
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.page-section').forEach(sec=>{
+    sec.classList.remove('active');
+  });
+  document.getElementById('section-'+id).classList.add('active');
+}
+
+/* Cursor */
+const dot=document.getElementById('cursor-dot');
+const ring=document.getElementById('cursor-ring');
+
+document.addEventListener('mousemove',e=>{
+  dot.style.left=e.clientX+'px';
+  dot.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';
+  ring.style.top=e.clientY+'px';
+});
+</script>
+
+</body>
+</html>
